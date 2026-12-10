@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZANGBETO, le gardien de la nuit : le jeu Android</title>
+  <meta name="description" content="Tu es le Zangbeto, gardien de la nuit des villages du Bénin. Tourne, chasse les azé, garde les lampes allumées. Jeu Android gratuit, sans publicité.">
+  <meta name="theme-color" content="#121430">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZANGBETO, le gardien de la nuit">
+  <meta property="og:description" content="Personne n'est dedans. Le jeu Android gratuit, sans publicité, hommage aux gardiens de la nuit du Bénin.">
+  <meta property="og:url" content="https://celi003.github.io/zangbeto/">
+  <meta property="og:image" content="https://celi003.github.io/zangbeto/assets/apercu.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icone-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icone-180.png">
+  <link rel="preload" href="assets/andika-gras.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="ciel" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="appli" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="haut">
+      <a class="marque" href="./"><img src="assets/icone-64.png" alt="" width="40" height="40">ZANGBETO</a>
+      <nav aria-label="Sections">
+        <a href="#nuit">La nuit</a>
+        <a href="#rendez-vous">Rendez-vous</a>
+        <a href="#installer">Installer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="scene">
+      <div>
+        <h1>ZANGBETO</h1>
+        <p class="devise">Personne n'est dedans.</p>
+        <p class="chapeau">
+          La nuit tombe sur le village. Tu es le Zangbeto, le gardien de paille : tourne au rythme du tambour,
+          chasse les azé qui rôdent et garde les lampes allumées jusqu'au chant du coq.
+        </p>
+        <a class="bouton" href="#installer" data-apk>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>
+          Télécharger pour Android
+        </a>
+        <p class="fiche">Version 1.0.0, environ 25 Mo, Android 8 ou plus récent. Gratuit, sans publicité.</p>
+        <noscript><p class="fiche">Active JavaScript ou ouvre la page des versions du dépôt pour télécharger l'APK.</p></noscript>
+      </div>
+
+      <button class="gardien" type="button" aria-label="Mettre le Zangbeto en transe">
+        <span class="aura" aria-hidden="true"></span>
+        <span class="tourne" aria-hidden="true"></span>
+        <span class="cri" aria-hidden="true">TRANSE</span>
+        <span class="indice">Touche le gardien</span>
+      </button>
+
+      <div class="village" aria-hidden="true">
+        <figure><img src="assets/case-roundthatch_0.png" alt=""><img class="lampe" src="assets/flamme.png" alt=""></figure>
+        <figure><img src="assets/case-tinroof_1.png" alt=""></figure>
+        <figure><img src="assets/case-afrobrazilian_0.png" alt=""><img class="lampe" src="assets/flamme.png" alt=""></figure>
+        <figure><img src="assets/case-stilt_2.png" alt=""></figure>
+        <figure><img src="assets/case-squarethatch_1.png" alt=""><img class="lampe" src="assets/flamme.png" alt=""></figure>
+      </div>
+    </div>
+
+    <section id="nuit" class="apparait">
+      <h2>La nuit, en trois gestes</h2>
+      <p class="sous-titre">Un doigt suffit. Le reste, c'est le tambour qui te le dit.</p>
+      <ol class="gestes">
+        <li>
+          <h3>Glisse le doigt</h3>
+          <p>Le Zangbeto te suit d'une maison à l'autre. Ne t'arrête jamais : immobile, il s'endort.</p>
+        </li>
+        <li>
+          <h3>Rallume les lampes</h3>
+          <p>Passe tout près des lampes qui vacillent. Un village éclairé repousse les azé.</p>
+        </li>
+        <li>
+          <h3>Frappe en rythme</h3>
+          <p>Un coup sec quand le cercle touche la paille : tour parfait. Enchaîne les et entre en transe.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="rendez-vous" class="apparait">
+      <h2>Chaque soir, un rendez-vous</h2>
+      <p class="sous-titre">Joue cinq minutes ou toute la soirée : il y a toujours une nuit qui t'attend.</p>
+      <div class="pagne">
+        <article class="piece piece-jour">
+          <h3>La nuit du jour</h3>
+          <p>Une seule nuit, la même pour tout le monde, dans un village tiré au sort. Un seul essai : compare ton score au monde entier et à tes amis.</p>
+          <p class="detail">Nouvelle nuit chaque jour à minuit.</p>
+        </article>
+        <article class="piece piece-semaine">
+          <h3>Les sept nuits</h3>
+          <p>Chaque semaine, un village et une règle spéciale qui change ton corps de paille. Tiens sept nuits d'affilée, avec veillées et talismans, autant de fois que tu veux.</p>
+          <ol>
+            <li>3 nuits tenues : 100 cauris</li>
+            <li>5 nuits tenues : 250 cauris</li>
+            <li>7 nuits tenues : 600 cauris</li>
+          </ol>
+        </article>
+        <article class="piece piece-villages">
+          <h3>Vingt villages</h3>
+          <p>De Kutɔnu à Malanville, du sud au nord du pays, dix nuits par village. Chaque nuit tenue reste ouverte pour toujours.</p>
+        </article>
+        <article class="piece piece-sauvegarde">
+          <h3>Ta partie te suit</h3>
+          <p>Sauvegarde en ligne et code de récupération : change de téléphone sans rien perdre, achats compris.</p>
+        </article>
+        <article class="piece piece-confrerie">
+          <h3>La confrérie</h3>
+          <p>Neuf Zangbeto, chacun avec son caractère : plus rapide, aura plus large, dash plus long. Aucun n'est simplement meilleur.</p>
+          <div class="confrerie" aria-label="Les Zangbeto de la confrérie">
+            <img src="assets/gardien-applique.png" alt="Le Brodé d'Agbomɛ" width="82" height="109">
+            <img src="assets/gardien-kutonu.png" alt="Le Veilleur de Kutɔnu" width="82" height="109">
+            <img src="assets/gardien-degbo.png" alt="Le Danseur du grand marché" width="82" height="109">
+            <img src="assets/gardien-glexwe.png" alt="Le Sage de Glexwe" width="82" height="109">
+            <img src="assets/gardien-lagune.png" alt="Le Pêcheur de Ganvié" width="82" height="109">
+            <img src="assets/gardien-xogbonu.png" alt="L'Ancien de Xɔgbonu" width="82" height="109">
+            <img src="assets/gardien-heviosso.png" alt="La Foudre de Hêviosso" width="82" height="109">
+            <img src="assets/gardien-mami-wata.png" alt="La Perle de Mami Wata" width="82" height="109">
+            <img src="assets/gardien-grand-veilleur.png" alt="Le Grand Veilleur" width="82" height="109">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="apparait" aria-label="Écrans du jeu">
+      <h2>Dans le jeu</h2>
+      <p class="sous-titre">Ta plus belle transe se filme toute seule : partage la sur WhatsApp ou TikTok en un appui.</p>
+      <div class="ecrans">
+        <figure><div class="telephone"><img src="assets/ecran-accueil.webp" alt="L'accueil du jeu" loading="lazy" width="360" height="640"></div><figcaption>L'accueil, sur le village endormi</figcaption></figure>
+        <figure><div class="telephone"><img src="assets/ecran-transe.webp" alt="Le Zangbeto en transe dans le village" loading="lazy" width="360" height="640"></div><figcaption>La transe : l'aura dissipe les azé</figcaption></figure>
+        <figure><div class="telephone"><img src="assets/ecran-villages.webp" alt="La carte des villages" loading="lazy" width="360" height="640"></div><figcaption>Vingt villages, dix nuits chacun</figcaption></figure>
+        <figure><div class="telephone"><img src="assets/ecran-confrerie.webp" alt="La boutique des Zangbeto" loading="lazy" width="360" height="640"></div><figcaption>La confrérie et ses caractères</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="installer" class="apparait">
+      <h2>Installer en trois étapes</h2>
+      <p class="sous-titre">Le jeu ne passe pas par le Play Store : il s'installe directement, comme une appli envoyée par un ami.</p>
+      <ol class="etapes">
+        <li>
+          <div>
+            <h3>Télécharge l'APK</h3>
+            <p><a href="#installer" data-apk>Zangbeto.apk</a>, environ 25 Mo. Le Wi-Fi est conseillé.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Autorise l'installation</h3>
+            <p>Ouvre le fichier. Android demande d'autoriser ton navigateur à installer des applis : touche Paramètres, active l'autorisation, puis reviens.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Ouvre ZANGBETO</h3>
+            <p>Touche Installer, puis Ouvrir. La première nuit t'apprend le reste.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="notes">
+        <div>
+          <h3>Mises à jour</h3>
+          <p>Le jeu te prévient quand une nouvelle version sort. Elle s'installe par dessus : ta partie reste.</p>
+        </div>
+        <div>
+          <h3>Achats facultatifs</h3>
+          <p>Certains Zangbeto et des paniers de cauris se paient par mobile money, de 200 F à 2 000 F CFA. Tout le reste se gagne en jouant.</p>
+        </div>
+        <div>
+          <h3>Sécurité</h3>
+          <p>Télécharge le jeu uniquement depuis cette page. Une copie venue d'ailleurs pourrait avoir été modifiée.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="appli decale" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="pied">
+      <p>ZANGBETO, hommage aux gardiens de la nuit du Bénin.<br>Créé par Célibert AIZONOU (The Ainz).</p>
+      <nav aria-label="Informations">
+        <a href="conditions.html">Conditions de vente</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="mailto:abilemichaelorpheric@gmail.com?subject=ZANGBETO">Écrire au créateur</a>
+      </nav>
+      <p>Police Andika, SIL International, <a href="assets/andika-licence-OFL.txt">licence OFL</a>.</p>
+    </div>
+  </footer>
+
+  <script src="site.js" defer></script>
+</body>
+</html>

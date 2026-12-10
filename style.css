@@ -1,0 +1,749 @@
+/* ZANGBETO, le site : une nuit de village, des bandes d'appliqué d'Abomey, la lampe et le gardien qui tourne. */
+
+@font-face {
+  font-family: "Andika";
+  src: url("assets/andika-gras.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --nuit: #121430;
+  --ombre: #0a0c1e;
+  --rouge: #c8322b;
+  --jaune: #e9b23a;
+  --paille: #d9b46a;
+  --lampe: #ffc857;
+  --transe: #5fe0d4;
+  --ivoire: #f3e9d2;
+  --ivoire-doux: rgba(243, 233, 210, 0.72);
+  --titre: "Andika", "Trebuchet MS", system-ui, sans-serif;
+  --texte: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --colonne: min(1080px, calc(100vw - 40px));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--nuit);
+  color: var(--ivoire);
+  font: 17px/1.6 var(--texte);
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--transe);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3, .bouton, .marque {
+  font-family: var(--titre);
+  font-weight: 700;
+}
+
+/* Le ciel : étoiles et lucioles dessinées par site.js, derrière tout le reste. */
+#ciel {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+main, header, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Bande d'appliqué : des carrés de couleur comme sur les tentures d'Abomey. */
+.appli {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  height: 14px;
+}
+
+.appli span:nth-child(7n + 1) { background: var(--rouge); }
+.appli span:nth-child(7n + 2) { background: var(--jaune); }
+.appli span:nth-child(7n + 3) { background: var(--ombre); }
+.appli span:nth-child(7n + 4) { background: var(--transe); }
+.appli span:nth-child(7n + 5) { background: var(--jaune); }
+.appli span:nth-child(7n + 6) { background: var(--rouge); }
+.appli span:nth-child(7n + 7) { background: var(--paille); }
+
+.appli.decale span:nth-child(7n + 1) { background: var(--transe); }
+.appli.decale span:nth-child(7n + 4) { background: var(--rouge); }
+
+/* En tête */
+
+.haut {
+  width: var(--colonne);
+  margin: 0 auto;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--paille);
+  text-decoration: none;
+  letter-spacing: 0.18em;
+  font-size: 18px;
+}
+
+.marque img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.haut nav a {
+  color: var(--ivoire-doux);
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 15px;
+}
+
+.haut nav a:hover {
+  color: var(--paille);
+}
+
+/* La scène d'ouverture */
+
+.scene {
+  width: var(--colonne);
+  margin: 0 auto;
+  min-height: min(88vh, 820px);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0 140px;
+  position: relative;
+}
+
+.scene h1 {
+  margin: 0;
+  font-size: clamp(54px, 10vw, 118px);
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: var(--paille);
+}
+
+.devise {
+  margin: 14px 0 0;
+  font-size: clamp(22px, 3vw, 32px);
+  font-style: italic;
+  color: var(--ivoire);
+}
+
+.chapeau {
+  margin: 22px 0 32px;
+  max-width: 34em;
+  color: var(--ivoire-doux);
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 34px;
+  border-radius: 999px;
+  background: var(--rouge);
+  color: var(--ivoire);
+  text-decoration: none;
+  font-size: 21px;
+  box-shadow: 0 10px 30px rgba(200, 50, 43, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bouton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(200, 50, 43, 0.5);
+}
+
+.bouton:active {
+  transform: scale(0.97);
+}
+
+.bouton svg {
+  width: 22px;
+  height: 22px;
+}
+
+.fiche {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--ivoire-doux);
+}
+
+/* Le gardien qui tourne. Un appui le met en transe. */
+.gardien {
+  justify-self: center;
+  position: relative;
+  width: 300px;
+  height: 340px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gardien::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 200, 87, 0.28), rgba(255, 200, 87, 0) 68%);
+}
+
+.aura {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 3px solid rgba(95, 224, 212, 0.45);
+  animation: battement 1.5s ease-in-out infinite;
+}
+
+.tourne {
+  --l: 216px;
+  --h: 288px;
+  width: var(--l);
+  height: var(--h);
+  position: relative;
+  background: url("assets/zangbeto-tour.webp") 0 0 / calc(var(--l) * 12) var(--h) no-repeat;
+  animation: tour 1s steps(12) infinite;
+}
+
+.cri {
+  position: absolute;
+  top: 6px;
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--transe);
+  letter-spacing: 0.2em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.gardien.en-transe .tourne {
+  animation-duration: 0.32s;
+}
+
+.gardien.en-transe .aura {
+  border-color: var(--transe);
+  box-shadow: 0 0 40px rgba(95, 224, 212, 0.55), inset 0 0 30px rgba(95, 224, 212, 0.35);
+  animation-duration: 0.4s;
+}
+
+.gardien.en-transe .cri {
+  opacity: 1;
+  transform: none;
+}
+
+.indice {
+  position: absolute;
+  bottom: -6px;
+  font-size: 13px;
+  color: var(--ivoire-doux);
+}
+
+@keyframes tour {
+  to { background-position: calc(var(--l) * -12) 0; }
+}
+
+@keyframes battement {
+  0%, 100% { transform: scale(0.94); opacity: 0.7; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+
+/* Le village endormi au pied de la scène, avec ses lampes qui vacillent. */
+.village {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 128px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.village figure {
+  margin: 0;
+  position: relative;
+  width: 104px;
+}
+
+.village figure:nth-child(2n) {
+  transform: translateY(-18px) scale(0.86);
+}
+
+.village figure img {
+  filter: brightness(0.75);
+}
+
+.village .lampe {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 18px;
+  margin-left: -9px;
+  animation: vacille 2.6s ease-in-out infinite;
+}
+
+.village figure:nth-child(3n) .lampe {
+  animation-delay: -1.1s;
+}
+
+@keyframes vacille {
+  0%, 100% { opacity: 0.95; transform: scale(1); }
+  40% { opacity: 0.55; transform: scale(0.88); }
+  55% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Sections */
+
+section {
+  width: var(--colonne);
+  margin: 0 auto;
+  padding: 88px 0 24px;
+}
+
+section > h2 {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 5vw, 48px);
+  color: var(--paille);
+  letter-spacing: 0.04em;
+}
+
+.sous-titre {
+  margin: 0 0 40px;
+  color: var(--ivoire-doux);
+  max-width: 40em;
+}
+
+/* Trois gestes, battus comme trois coups de tambour. */
+.gestes {
+  list-style: none;
+  counter-reset: geste;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.gestes li {
+  counter-increment: geste;
+  position: relative;
+  padding: 92px 6px 0;
+}
+
+.gestes li::before {
+  content: counter(geste);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid var(--paille);
+  color: var(--paille);
+  font: 700 30px var(--titre);
+  animation: coup 2.4s infinite;
+}
+
+.gestes li:nth-child(2)::before { animation-delay: 0.8s; }
+.gestes li:nth-child(3)::before { animation-delay: 1.6s; }
+
+.gestes h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.gestes p {
+  margin: 0;
+  color: var(--ivoire-doux);
+}
+
+@keyframes coup {
+  0%, 30%, 100% { background: transparent; color: var(--paille); transform: scale(1); }
+  8% { background: var(--paille); color: var(--nuit); transform: scale(1.12); }
+}
+
+/* Les rendez-vous : une mosaïque de pagne, chaque pièce à sa taille. */
+.pagne {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: minmax(150px, auto);
+  gap: 14px;
+}
+
+.piece {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 26px 24px;
+  border-radius: 6px;
+  background: var(--ombre);
+  border-top: 10px solid var(--c, var(--rouge));
+}
+
+.piece h3 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  color: var(--c, var(--paille));
+}
+
+.piece p {
+  margin: 0;
+  color: var(--ivoire-doux);
+  max-width: 30em;
+}
+
+.piece .detail {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--ivoire);
+}
+
+.piece-jour { grid-column: span 4; --c: var(--jaune); }
+.piece-semaine { grid-column: span 2; grid-row: span 2; --c: var(--transe); }
+.piece-villages { grid-column: span 2; --c: var(--rouge); }
+.piece-sauvegarde { grid-column: span 2; --c: var(--paille); }
+.piece-confrerie { grid-column: span 6; --c: var(--jaune); }
+
+.piece-semaine ol {
+  margin: 16px 0 0;
+  padding-left: 22px;
+  color: var(--ivoire);
+}
+
+.piece-semaine ol li {
+  margin-bottom: 6px;
+}
+
+.confrerie {
+  margin-top: 18px;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.confrerie img {
+  width: 82px;
+  flex: none;
+  transition: transform 0.25s ease;
+}
+
+.confrerie img:hover {
+  transform: translateY(-8px) rotate(-3deg);
+}
+
+/* Les écrans du jeu, dans des téléphones à faire défiler. */
+.ecrans {
+  display: flex;
+  gap: 26px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 8px 4px 24px;
+  scrollbar-width: none;
+}
+
+.ecrans figure {
+  margin: 0;
+  flex: none;
+  width: 230px;
+  scroll-snap-align: center;
+}
+
+.ecrans .telephone {
+  padding: 10px;
+  border-radius: 34px;
+  background: #050611;
+  border: 2px solid rgba(217, 180, 106, 0.35);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.ecrans img {
+  border-radius: 24px;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  width: 100%;
+}
+
+.ecrans figcaption {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--ivoire-doux);
+}
+
+/* Installer */
+
+.etapes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+  display: grid;
+  gap: 18px;
+  max-width: 760px;
+}
+
+.etapes li {
+  counter-increment: etape;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.etapes li::before {
+  content: counter(etape);
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--rouge);
+  font: 700 26px var(--titre);
+}
+
+.etapes h3 {
+  margin: 4px 0 4px;
+  font-size: 21px;
+}
+
+.etapes p {
+  margin: 0;
+  color: var(--ivoire-doux);
+}
+
+.notes {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.notes div {
+  border-left: 3px solid var(--transe);
+  padding-left: 16px;
+}
+
+.notes h3 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  color: var(--transe);
+}
+
+.notes p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ivoire-doux);
+}
+
+/* Pied de page */
+
+footer {
+  margin-top: 96px;
+  background: var(--ombre);
+}
+
+.pied {
+  width: var(--colonne);
+  margin: 0 auto;
+  padding: 40px 0 48px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+  justify-content: space-between;
+  font-size: 15px;
+  color: var(--ivoire-doux);
+}
+
+.pied p {
+  margin: 0;
+}
+
+.pied nav a {
+  margin-right: 22px;
+}
+
+/* Pages de texte : conditions de vente, confidentialité. */
+.document {
+  width: min(760px, calc(100vw - 40px));
+  margin: 0 auto;
+  padding: 40px 0 0;
+}
+
+.document h1 {
+  margin: 0 0 6px;
+  font-size: clamp(34px, 6vw, 52px);
+  color: var(--paille);
+}
+
+.document .date {
+  margin: 0 0 32px;
+  color: var(--ivoire-doux);
+  font-size: 15px;
+}
+
+.document h2 {
+  margin: 40px 0 10px;
+  font-size: 24px;
+  color: var(--paille);
+}
+
+.document p, .document li {
+  color: rgba(243, 233, 210, 0.9);
+}
+
+.document ol {
+  padding-left: 24px;
+}
+
+.document li {
+  margin-bottom: 8px;
+}
+
+.tarifs {
+  width: 100%;
+  margin: 18px 0 22px;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.tarifs caption {
+  caption-side: bottom;
+  padding-top: 10px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--ivoire-doux);
+}
+
+.tarifs th {
+  padding: 0 12px 10px 0;
+  text-align: left;
+  color: var(--transe);
+  border-bottom: 2px solid var(--transe);
+}
+
+.tarifs td {
+  padding: 11px 12px 11px 0;
+  border-bottom: 1px solid rgba(243, 233, 210, 0.14);
+  color: rgba(243, 233, 210, 0.9);
+}
+
+.tarifs td:last-child, .tarifs th:last-child {
+  padding-right: 0;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--paille);
+}
+
+.document .encadre {
+  margin: 24px 0;
+  padding: 18px 22px;
+  border-radius: 6px;
+  background: var(--ombre);
+  border-left: 4px solid var(--transe);
+}
+
+/* Apparition au défilement */
+.apparait {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.apparait.vu {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 860px) {
+  .scene {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-bottom: 150px;
+  }
+
+  .chapeau {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .gardien {
+    grid-row: 1;
+    height: 300px;
+  }
+
+  .haut nav {
+    display: none;
+  }
+
+  .gestes, .notes {
+    grid-template-columns: 1fr;
+  }
+
+  .gestes li {
+    padding: 0 0 0 88px;
+    min-height: 68px;
+  }
+
+  .pagne {
+    grid-template-columns: 1fr;
+  }
+
+  .pagne .piece {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .village figure:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .apparait {
+    opacity: 1;
+    transform: none;
+  }
+}
