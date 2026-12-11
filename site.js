@@ -1,34 +1,7 @@
-// ZANGBETO, le site : le ciel de nuit, le gardien en transe, les apparitions au défilement, les films du jeu, le lien de l'APK.
+// ZANGBETO, le site : le ciel de nuit, le gardien en transe, les apparitions au défilement, les films du jeu.
 "use strict";
 
 const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/**
- * Le lien de téléchargement suit le dépôt qui publie le site : sur « proprietaire.github.io/depot »,
- * l'APK est la pièce jointe « Zangbeto.apk » de la dernière version publiée de ce dépôt.
- */
-function lienApk() {
-  const hote = window.location.hostname;
-  if (!hote.endsWith(".github.io")) {
-    return null;
-  }
-
-  const proprietaire = hote.split(".")[0];
-  const depot = window.location.pathname.split("/").filter(Boolean)[0] || hote;
-  return `https://github.com/${proprietaire}/${depot}/releases/latest/download/Zangbeto.apk`;
-}
-
-function brancherTelechargement() {
-  const lien = lienApk();
-  if (!lien) {
-    return;
-  }
-
-  for (const bouton of document.querySelectorAll("[data-apk]")) {
-    bouton.href = lien;
-    bouton.setAttribute("download", "Zangbeto.apk");
-  }
-}
 
 /** Un appui sur le gardien le met en transe quelques secondes, comme en jeu. */
 function brancherGardien() {
@@ -168,7 +141,6 @@ function allumerCiel() {
   window.requestAnimationFrame(dessiner);
 }
 
-brancherTelechargement();
 brancherGardien();
 brancherApparitions();
 brancherFilms();
