@@ -1,4 +1,4 @@
-// ZANGBETO, le site : le ciel de nuit, le gardien en transe, les apparitions au défilement, le lien de l'APK.
+// ZANGBETO, le site : le ciel de nuit, le gardien en transe, les apparitions au défilement, les films du jeu, le lien de l'APK.
 "use strict";
 
 const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -65,6 +65,26 @@ function brancherApparitions() {
     }
   }, { threshold: 0.15 });
   elements.forEach((element) => observateur.observe(element));
+}
+
+/** Les films du jeu tournent tant qu'on les voit ; ils restent une image pour qui veut du calme ou économise ses données. */
+function brancherFilms() {
+  const economie = navigator.connection && navigator.connection.saveData;
+  if (calme || economie || !("IntersectionObserver" in window)) {
+    return;
+  }
+
+  const observateur = new IntersectionObserver((entrees) => {
+    for (const { target: film, isIntersecting } of entrees) {
+      if (isIntersecting) {
+        // Un navigateur peut refuser de jouer tout seul : l'image du début reste alors affichée.
+        film.play().catch(() => {});
+      } else {
+        film.pause();
+      }
+    }
+  }, { threshold: 0.4 });
+  document.querySelectorAll("[data-film]").forEach((film) => observateur.observe(film));
 }
 
 /** Des étoiles qui scintillent et quelques lucioles couleur de lampe qui dérivent. */
@@ -151,4 +171,5 @@ function allumerCiel() {
 brancherTelechargement();
 brancherGardien();
 brancherApparitions();
+brancherFilms();
 allumerCiel();
